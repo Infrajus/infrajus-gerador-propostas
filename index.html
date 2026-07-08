@@ -1,1 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Propostas | InfraJus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@300;400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a1a;
+            --grafite: #2d2d2d;
+            --cobre: #b87333;
+            --ouro: #d4af37;
+            --creme: #e0d8c3;
+        }
+        body { background: var(--bg-dark); color: var(--creme); font-family: 'Inter', sans-serif; padding: 20px; }
+        .wrap { max-width: 800px; margin: 0 auto; }
+        .panel { background: var(--grafite); padding: 25px; border-radius: 10px; border: 1px solid var(--cobre); margin-bottom: 20px; }
+        h1, h2 { font-family: 'Cormorant Garamond'; color: var(--ouro); }
+        .field { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        input, textarea { width: 100%; padding: 12px; background: #222; border: 1px solid var(--cobre); color: var(--creme); border-radius: 5px; }
+        button { background: var(--cobre); color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        #output { background: #000; padding: 20px; border-left: 4px solid var(--ouro); white-space: pre-wrap; font-family: 'IBM Plex Mono'; font-size: 0.9rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="panel">
+        <h1>Gerador de Proposta</h1>
+        <div class="field"><label>Nome do Cliente</label><input type="text" id="cliente"></div>
+        <div class="field"><label>Valor Total (R$)</label><input type="number" id="valor"></div>
+        <div class="field"><label>Entrada (R$)</label><input type="number" id="entrada"></div>
+        <div class="field"><label>Nº Parcelas</label><input type="number" id="parcelas"></div>
+        <button onclick="gerarProposta()">Gerar Proposta Profissional</button>
+    </div>
+
+    <div class="panel">
+        <h2>Texto da Proposta</h2>
+        <div id="output">O texto gerado aparecerá aqui...</div>
+    </div>
+</div>
+
+<script>
+    function gerarProposta() {
+        const c = document.getElementById('cliente').value;
+        const v = document.getElementById('valor').value;
+        const e = document.getElementById('entrada').value;
+        const p = document.getElementById('parcelas').value;
+        
+        const texto = `Prezado(a) ${c},
+
+Formalizo a presente proposta técnica para a perícia solicitada. Nosso trabalho baseia-se na excelência técnica e na integridade forense, pilares da InfraJus.
+
+INVESTIMENTO:
+Valor Total: R$ ${v}
+Estrutura sugerida: R$ ${e} de sinal (entrada) para início imediato, com o saldo remanescente em ${p} parcelas mensais.
+
+Este investimento garante a conformidade com as normas técnicas vigentes e a segurança do laudo pericial contra fragilidades processuais.
+
+Fico à disposição para seguirmos com a formalização.
+
+Cordialmente,
+Equipe InfraJus`;
+        
+        document.getElementById('output').innerText = texto;
+    }
+</script>
+</body>
+</html>
 
